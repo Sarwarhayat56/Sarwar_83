@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estate Expert Empire (SMC-Private) Limited</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #0052cc; 
+            --secondary-color: #003366;
+            --light-bg: #f4f8fa;
+            --dark-text: #333333;
+            --white: #ffffff;
+        }
+
+        body {
+            color: var(--dark-text);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: var(--white);
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--primary-color);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Sections General styling */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: var(--secondary-color);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0 auto;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--light-bg);
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        /* Corporate Registration Section */
+        .verification-sec {
+            background-color: var(--light-bg);
+            max-width: 100%;
+        }
+
+        .verification-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .verif-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .verif-details {
+            flex: 1;
+            min-width: 300px;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .verif-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        .verif-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eef2f5;
+        }
+
+        .verif-table td:first-child {
+            font-weight: 700;
+            color: var(--secondary-color);
+            width: 40%;
+        }
+
+        .cert-preview-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .document-wrapper {
+            border: 1px solid #e1e8ed;
+            border-radius: 6px;
+            padding: 8px;
+            background: #fafafa;
+            text-align: center;
+        }
+
+        .document-wrapper img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            width: 100%;
+            background-color: var(--light-bg);
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            font-size: 24px;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .email-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--white);
+            background-color: var(--primary-color);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .email-link:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 14px;
+        }
+
+        /* Responsive Breakpoint */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="navbar">
+            <div class="logo">ESTATE EXPERT EMPIRE</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#corporate">Corporate Profile</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Estate Expert Empire (SMC-Private) Limited</h1>
+        <p>Innovating with precision. Delivering trusted corporate business and premium estate infrastructure solutions tailored to scale operations securely.</p>
+        <a href="#contact" class="btn">Get In Touch</a>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Our Expertise</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Enterprise Solutions</h3>
+                <p>Custom strategic workflows built to optimize infrastructure management and day-to-day corporate operations layout.</p>
+            </div>
+            <div class="service-card">
+                <h3>Consulting Services</h3>
+                <p>Expert analytical tracking and planning framework to help corporate entities map out asset architecture transitions.</p>
+            </div>
+            <div class="service-card">
+                <h3>Business Strategy</h3>
+                <p>Transforming complex modern development profiles into absolute clear operations, scaling secure market growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Corporate Profile Section -->
+    <section class="verification-sec" id="corporate">
+        <div class="verification-container">
+            <div class="verif-text">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 25px; justify-content: flex-start;">Verified Corporate Status</h2>
+                <p style="margin-bottom: 15px;">Estate Expert Empire (SMC-Private) Limited is a recognized corporate entity registered under the Federal Board of Revenue (FBR) in Pakistan framework.</p>
+                <p>We actively ensure transparent legal compliance across structural operations to maintain authentic business standards and executive corporate relations.</p>
+            </div>
+            <div class="verif-details">
+                <table class="verif-table">
+                    <tr>
+                        <td>Company Name</td>
+                        <td>ESTATE EXPERT EMPIRE (SMC-PRIVATE) LIMITED</td>
+                    </tr>
+                    <tr>
+                        <td>Duns / Inc. No.</td>
+                        <td>850408843</td>
+                    </tr>
+                    <tr>
+                        <td>Type of Person</td>
+                        <td>Company</td>
+                    </tr>
+                    <tr>
+                        <td>Activity Type</td>
+                        <td>Business</td>
+                    </tr>
+                    <tr>
+                        <td>Tax Office</td>
+                        <td>CRO Lahore</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Connect With Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Corporate Communications Desk</h3>
+                <p><strong>Corporate Jurisdiction:</strong> CRO Lahore</p>
+                <p style="margin-top: 15px; color: #555;">For partnerships, corporate updates, or formal advisory briefs, reach out directly to our communications desk:</p>
+                <a href="mailto:sarwarhayat34@gmail.com" class="email-link">sarwarhayat34@gmail.com</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Estate Expert Empire (SMC-Private) Limited. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
